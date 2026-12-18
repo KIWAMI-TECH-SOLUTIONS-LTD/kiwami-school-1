@@ -193,6 +193,15 @@ footer{background:var(--ink);padding:40px 6vw 28px}
 .course-listing .card:hover{background:#f3f5f9;border-color:#aebbd0;box-shadow:0 18px 50px rgba(21,43,94,.14)}
 .course-listing .card-bottom{border-top-color:#cdd6e4}
 .course-listing .card .pill,.course-listing .card .learn-more{background:#fff}
+/* Nav sized to match the homepage */
+nav{height:50px}
+.logo{font-size:17.5px;letter-spacing:.04em}
+@media(max-width:1100px){.logo{font-size:17px}}
+@media(max-width:960px){.logo{font-size:17px}}
+@media(max-width:640px){.logo{font-size:15.5px}}
+
+/* mobile menu starts directly under the shorter bar */
+.mobile-menu{inset:50px 0 0 0}
 </style>
 </head>
 <body>
@@ -272,13 +281,12 @@ function cardHTML(c){
     </div>
   </div>`;
 }
-
 </script>
 <script>
 // "cats" are the category keys used in courses-data.js. Change them here to regroup courses.
 const GROUPS = {
   courses:{ic:'📘', t:'Courses', d:'Build deeper knowledge in software testing and QA.', cats:['intermediate']},
-  spec:{ic:'🎯', t:'Specialisations', d:'Master tools like Playwright, Cypress and Selenium.', cats:['automation','specialist','bootcamps']},
+  spec:{ic:'🎯', t:'Specialisations', d:'Master tools like Playwright, Cypress, Selenium and AI agents.', cats:['automation','specialist','bootcamps','ai']},
   nft:{ic:'⚡', t:'Non-Functional Testing', d:'Explore performance, security and usability testing.', cats:['performance','security']},
   istqb:{ic:'🏆', t:'ISTQB Certification', d:'Prepare for Foundation and Advanced Level exams.', cats:['istqb']}
 };

@@ -17,7 +17,7 @@ const COURSES = {
     cardBg: "var(--blue-light)",
     tags: [{ label: "BEGINNER", cls: "tag-new" }],
     tool: null,
-    tagline: "The perfect starting point into the world of QA.",
+    tagline: "No tech background needed. Learn testing fundamentals, write test cases, report bugs and work in Agile teams in 8 weeks.",
     description: "Get a solid foundation in software testing concepts, methodologies, and real-world QA practices. This course is designed for career changers, fresh graduates, and anyone curious about breaking into the tech industry through quality assurance.",
     price: 14999,
     duration: "8 weeks",
@@ -54,7 +54,7 @@ const COURSES = {
     cardBg: "var(--green-light)",
     tags: [{ label: "ISTQB BUNDLE", cls: "tag-istqb" }, { label: "POPULAR", cls: "tag-pop" }],
     tool: "ISTQB Voucher",
-    tagline: "Get certified on your first attempt.",
+    tagline: "Get certified on your first attempt — master manual testing, then sit your ISTQB exam with voucher and prep sessions included.",
     description: "Everything in the Manual Testing course, plus your ISTQB Foundation Level exam voucher and dedicated preparation sessions. Our pass rate on first attempt is over 90%.",
     price: 55000,
     duration: "2 months",
@@ -901,11 +901,44 @@ const COURSES = {
     testimonials: []
   },
 
-    "applied-ai-agents-n8n": {
+  // ── AI ───────────────────────────────────────────────────
+  "llm-evaluation-ai-agent-testing": {
+    id: "llm-evaluation-ai-agent-testing",
+    title: "LLM Evaluation & AI Agent Testing",
+    track: "AI",
+    categories: ["ai"],
+    cardBg: "var(--blue-light)",
+    tags: [{ label: "NEW", cls: "tag-new" }, { label: "COMPREHENSIVE", cls: "tag-pop" }],
+    tool: "LangChain · n8n · Make · Zapier",
+    tagline: "Build skills to test, validate and optimise the next generation of AI.",
+    description: "A comprehensive, hands-on course on testing and validating AI. Learn to evaluate LLMs for performance, reliability and safety, test intelligent agents and workflows, and build and use AI agents with no-code/low-code tools like LangChain, n8n and Make. You will work on real-world projects — from building an AI chatbot with LLMs to evaluating LLM responses with metrics and monitoring AI performance. Taught by Emmanuel Rono, Certified LLM Evaluator.",
+    price: 60000,
+    duration: "4 months",
+    cohort: "Intake ongoing",
+    mode: "Virtual · Instructor-Led",
+    rating: 0,
+    reviews: 0,
+    prerequisites: [
+      "A laptop or desktop computer with a stable internet connection",
+      "Interest in AI and software quality"
+    ],
+    curriculum: [
+      { week: "Module 1", title: "LLM Evaluation", topics: ["Measure the performance, reliability and safety of LLMs", "Evaluate LLM responses with metrics"] },
+      { week: "Module 2", title: "AI Quality & Behaviour", topics: ["Ensure AI is helpful, accurate and responsible", "Assess how AI systems behave in real use"] },
+      { week: "Module 3", title: "Test Design & Validation", topics: ["Design effective test strategies for AI systems", "Validate AI outputs against defined quality criteria"] },
+      { week: "Module 4", title: "AI Agent Testing", topics: ["Test intelligent agents and workflows", "Test and validate AI agents & tools"] },
+      { week: "Module 5", title: "Applied AI Agents (No-Code/Low-Code)", topics: ["Build and use AI agents with tools like LangChain, n8n and Make", "Build an AI chatbot with LLMs", "Create AI agent workflows with n8n / Make"] },
+      { week: "Module 6", title: "No-Code/Low-Code Automation", topics: ["Automate workflows with Zapier, n8n and more", "Automate testing with no-code tools"] },
+      { week: "Module 7", title: "Monitoring & Improvement", topics: ["Track the performance of AI systems", "Monitor AI performance and continuously improve"] },
+    ],
+    testimonials: []
+  },
+
+  "applied-ai-agents-n8n": {
     id: "applied-ai-agents-n8n",
     title: "Applied AI Agents — No-Code/Low-Code",
-    track: "Specialist",
-    categories: ["specialist"],
+    track: "AI",
+    categories: ["ai"],
     cardBg: "#f3eaff",
     tags: [{ label: "NEW", cls: "tag-new" }, { label: "NO-CODE", cls: "tag-pop" }],
     tool: "n8n",
@@ -1240,6 +1273,10 @@ Object.keys(SPECIALIST_PHOTOS).forEach(id => {
   COURSES[id].image = `images/specialist/course-${n}.jpg`;
   COURSES[id].thumb = `images/specialist/thumb-${n}.jpg`;
 });
+if (COURSES["llm-evaluation-ai-agent-testing"]) {
+  COURSES["llm-evaluation-ai-agent-testing"].image = "images/ai/course-llm-evaluation.jpg";
+  COURSES["llm-evaluation-ai-agent-testing"].thumb = "images/ai/thumb-llm-evaluation.jpg";
+}
 // Optional: nudge the crop if the person ends up hidden behind the price card
 // if (COURSES["aws-practitioner"])      COURSES["aws-practitioner"].heroX = "18vw";
 // if (COURSES["applied-ai-agents-n8n"]) COURSES["applied-ai-agents-n8n"].heroX = "18vw";

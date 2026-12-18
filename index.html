@@ -645,6 +645,164 @@ a.sm-item:hover u{color:#fff}
 .card:hover{background:#f3f5f9;border-color:#aebbd0;box-shadow:0 18px 50px rgba(21,43,94,.14)}
 .card-bottom{border-top-color:#cdd6e4}
 .card .pill,.card .learn-more{background:#fff}
+
+/* close the gap between marquee and topbar */
+.student-marquee{
+  height:37px;            /* fixed height, matches the topbar's top:37px offset */
+  padding:0;
+  display:flex;
+  align-items:center;
+  border-bottom:0;        /* removes the thin gold line */
+  box-sizing:border-box;
+}
+.topbar{
+  margin-top:-1px;        /* tucks 1px under the marquee so no seam can show */
+  padding-top:11px;       /* keeps the text where it was */
+}
+
+/* ===== Smaller logo ===== */
+.logo{font-size:21px;letter-spacing:.05em}
+@media(max-width:1100px){.logo{font-size:19px}}
+@media(max-width:640px){.logo{font-size:17px}}
+
+/* ===== Smaller course cards (narrower and shorter) ===== */
+.course-listing{
+  grid-template-columns:repeat(auto-fill,minmax(240px,1fr));  /* 4 per row on desktop instead of 3 */
+  gap:16px;
+}
+.card{padding:16px;border-radius:18px}
+
+/* image: shorter, and the negative margin matches the new padding */
+.card-thumb{
+  flex:0 0 120px;height:120px;min-height:120px;
+  margin:-16px -16px 12px;
+  border-radius:16px 16px 0 0;
+}
+
+.card-tagrow{min-height:18px;margin-bottom:8px}
+.tag{font-size:9px;padding:2px 7px}
+.card-title{font-size:15px;margin-bottom:6px;line-height:1.25}
+.card-desc{font-size:12.5px;line-height:1.5;margin-bottom:12px}
+.card-pills{gap:6px;margin-bottom:12px}
+.pill{font-size:11px;padding:3px 8px}
+.card-bottom{padding-top:12px;gap:8px}
+.learn-more,.enroll{font-size:12px;padding:8px 10px}
+
+/* phones: one card per row */
+@media(max-width:480px){
+  .course-listing{grid-template-columns:1fr}
+}
+
+/* Need help button: same whitish border as WhatsApp */
+.cf-reopen{
+  border:1.5px solid rgba(255,255,255,.35);
+}
+/* === Anchor offset fix: sticky header stack (marquee + topbar + nav) no longer hides section tops === */
+:root{--hdr-h:134px;}
+html{scroll-padding-top:calc(var(--hdr-h) - 24px);}
+.topbar{top:var(--marquee-h,37px);}
+nav{top:calc(var(--marquee-h,37px) + var(--topbar-h,37px));}
+section[id],div[id="student-offer"]{scroll-margin-top:0;}
+
+/* === Why Us: fit on one screen (desktop) === */
+@media(min-width:961px){
+  .why{padding:48px 6vw 32px;min-height:calc(100vh - var(--hdr-h) + 24px);display:flex;align-items:center;}
+  .why>.sec-inner{width:100%;}
+  .why-layout{margin-top:0;gap:0 64px;grid-template-columns:1.15fr 1fr;align-items:center;}
+  .why-left{display:contents;}
+  .why-left>.sec-label{grid-column:1;grid-row:1;margin-bottom:10px;}
+  .why-left .big-text{grid-column:1;grid-row:2;font-size:clamp(26px,3.1vw,42px);margin-bottom:14px;}
+  .why-left .big-text br{display:none;}
+  .why-left>p{grid-column:1;grid-row:3;font-size:14.5px;line-height:1.65;margin-bottom:0;}
+  .why-right{grid-column:2;grid-row:1/4;gap:12px;align-self:center;}
+  .wbox{padding:18px 20px;}
+  .wbox-num{font-size:34px;margin-bottom:4px;}
+  .wbox-lbl{font-size:13px;}
+  .why-points{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:28px;padding-top:22px;border-top:1px solid var(--border);}
+  .wp-icon{width:38px;height:38px;font-size:16px;}
+  .wp-title{font-size:14px;}
+  .wp-body{font-size:13px;line-height:1.55;}
+}
+/* === Bootcamp / footer separation === */
+@media(min-width:961px){
+  .bootcamp{padding:56px 6vw;}
+}
+footer{border-top:4px solid var(--yellow);}
+@media(min-width:961px) and (max-width:1500px){.why-points{padding-right:84px;}}
+
+/* === ISTQB pill: small green pill, same size as the other pills === */
+.card .pill.pill-istqb{
+  background:#0b8a5d;
+  color:#fff;
+  border:0;
+  border-radius:100px;
+  padding:4px 10px;
+  font-size:12px;
+  font-weight:700;
+}
+
+/* === Sizing matched to the live site (reference video) === */
+nav{height:50px;}
+.logo{font-size:17.5px;letter-spacing:.04em;}
+@media(max-width:1100px){.logo{font-size:17px}}
+@media(max-width:640px){.logo{font-size:15.5px}}
+@media(min-width:641px){
+  .wa-float{height:40px;padding:0 18px 0 14px;font-size:14px;gap:8px;box-sizing:border-box;}
+  .wa-float svg{width:20px;height:20px;}
+  .cf-reopen{height:40px;padding:0 20px;font-size:14px;box-sizing:border-box;}
+}
+
+/* === Marquee scrolls away; Bootcamp bar + nav stay fixed === */
+.student-marquee{
+  position:relative;  
+  top:auto;
+}
+.topbar{top:0;}                         
+nav{top:var(--topbar-h,37px);}     
+
+html{scroll-padding-top:calc(var(--topbar-h,37px) + 50px - 24px);}
+
+@media(min-width:961px){
+  .why{min-height:calc(100vh - var(--topbar-h,37px) - 50px + 24px);}
+}
+/* === Course search modal === */
+.nav-search{display:inline-flex;align-items:center;gap:7px;background:none;border:0;padding:6px 4px;color:var(--muted);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:color .2s;}
+.nav-search:hover{color:var(--blue);}
+.srch{position:fixed;inset:0;z-index:3000;display:none;}
+.srch.open{display:block;}
+.srch-back{position:absolute;inset:0;background:rgba(10,20,50,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:srchFade .2s ease both;}
+.srch-panel{position:relative;background:#fff;box-shadow:0 20px 60px rgba(10,20,50,.35);padding:28px 6vw 22px;max-height:88vh;display:flex;flex-direction:column;animation:srchDrop .25s ease both;}
+.srch-close{position:absolute;top:14px;right:18px;width:36px;height:36px;border:0;background:none;font-size:26px;line-height:1;color:var(--muted);cursor:pointer;border-radius:50%;}
+.srch-close:hover{background:var(--bg,#eef1f6);color:var(--ink);}
+.srch-box{max-width:680px;width:100%;margin:6px auto 0;display:flex;align-items:center;gap:12px;border-bottom:2px solid var(--ink,#14163b);padding:4px 2px 10px;}
+.srch-box svg{flex-shrink:0;color:var(--muted);}
+.srch-input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:clamp(18px,2.4vw,24px);font-weight:600;color:var(--ink,#14163b);}
+.srch-input::-webkit-search-cancel-button,.srch-input::-webkit-search-decoration{-webkit-appearance:none;display:none;}
+.srch-input::placeholder{color:#a8b0c2;font-weight:500;}
+.srch-clear{display:none;flex-shrink:0;width:28px;height:28px;border:0;border-radius:50%;background:#e4e9f2;color:var(--ink,#14163b);font-size:19px;line-height:1;cursor:pointer;align-items:center;justify-content:center;padding:0 0 2px;transition:background .15s;}
+.srch-clear:hover{background:#cfd8e8;}
+.srch-box.has-text .srch-clear{display:inline-flex;}
+.srch-kbd{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--border,#dde3ee);border-radius:6px;padding:3px 7px;}
+.srch-body{max-width:680px;width:100%;margin:14px auto 0;overflow-y:auto;min-height:0;}
+.srch-label{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:6px 2px 10px;}
+.srch-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.srch-chip{border:1.5px solid var(--border,#dde3ee);background:#fff;border-radius:50px;padding:7px 14px;font:inherit;font-size:13px;font-weight:600;color:var(--ink,#14163b);cursor:pointer;transition:all .15s;}
+.srch-chip:hover{border-color:var(--blue);color:var(--blue);}
+.srch-res{display:flex;align-items:center;gap:14px;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink,#14163b);}
+.srch-res.on,.srch-res:hover{background:#eef1f6;}
+.srch-thumb{width:64px;height:44px;border-radius:8px;flex-shrink:0;background:linear-gradient(135deg,var(--blue-dark,#152b5e),var(--blue,#2d5cb0));overflow:hidden;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;text-align:center;}
+.srch-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.srch-info{flex:1;min-width:0;}
+.srch-title{font-size:15px;font-weight:700;line-height:1.3;}
+.srch-title mark{background:#fff1b8;color:inherit;border-radius:3px;padding:0 1px;}
+.srch-meta{font-size:12.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.srch-price{font-size:13px;font-weight:800;color:var(--blue-dark,#152b5e);white-space:nowrap;}
+.srch-empty{padding:26px 6px 14px;text-align:center;color:var(--muted);font-size:14px;line-height:1.6;}
+.srch-empty a{color:var(--blue);font-weight:700;}
+body.srch-lock{overflow:hidden;}
+@keyframes srchFade{from{opacity:0}to{opacity:1}}
+@keyframes srchDrop{from{transform:translateY(-24px);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:640px){.srch-panel{padding:22px 5vw 16px}.srch-thumb{width:52px;height:38px}.srch-price{display:none}.srch-kbd{display:none}}
 </style>
 </head>
 <body>
@@ -662,16 +820,16 @@ a.sm-item:hover u{color:#fff}
 <div class="student-marquee" onclick="location.href='beginners.html'" style="cursor:pointer;">
   <div class="student-marquee-track">
     <a class="sm-item sm-new" href="course.html?id=applied-ai-agents-n8n" onclick="event.stopPropagation()"><strong>New course</strong> — Learn AI: No-Code/Low-Code · Applied AI Agents with n8n · <u>Apply now →</u> <span class="sm-sep"></span></a>
-      <span class="sm-item"><strong>Student Bootcamp</strong> — Introduction to Software Testing · Special student offer <span class="sm-sep"></span></span>
+      <span class="sm-item"><strong>Student Offer</strong> — Introduction to Software Testing · Discounted for students <span class="sm-sep"></span></span>
       <span class="sm-item">Are you a university or college student? Break into Software Testing today <span class="sm-sep"></span></span>
       <span class="sm-item">Certificate upon completion · Mentorship included · Real QA project experience <span class="sm-sep"></span></span>
-      <span class="sm-item"><strong>Student Bootcamp</strong> — Special student offer · Click to learn more <span class="sm-sep"></span></span>
+      <span class="sm-item"><strong>Student Offer</strong> — Discounted Introduction to Software Testing · Click to learn more <span class="sm-sep"></span></span>
 
     <a class="sm-item sm-new" href="course.html?id=applied-ai-agents-n8n" onclick="event.stopPropagation()">🔥 <strong>New course</strong> — Learn AI: No-Code/Low-Code · Applied AI Agents with n8n · <u>Apply now →</u> <span class="sm-sep"></span></a>
-    <span class="sm-item">🎓 <strong>Student Bootcamp</strong> — Introduction to Software Testing · Special student offer <span class="sm-sep"></span></span>
+    <span class="sm-item">🎓 <strong>Student Offer</strong> — Introduction to Software Testing · Discounted for students <span class="sm-sep"></span></span>
     <span class="sm-item">🎯 Are you a university or college student? Break into Software Testing today <span class="sm-sep"></span></span>
     <span class="sm-item">✅ Certificate upon completion · Mentorship included · Real QA project experience <span class="sm-sep"></span></span>
-    <span class="sm-item">🚀 <strong>Student Bootcamp</strong> — Special student offer · Click to learn more <span class="sm-sep"></span></span>
+    <span class="sm-item">🚀 <strong>Student Offer</strong> — Discounted Introduction to Software Testing · Click to learn more <span class="sm-sep"></span></span>
   </div>
 </div>
 
@@ -688,8 +846,8 @@ a.sm-item:hover u{color:#fff}
     <li><a href="#courses">Courses</a></li>
     <li><a href="#why">Why Us</a></li>
     <li><a href="#testimonials">Alumni</a></li>
-    <li><a href="https://kiwamitech.com/sqasummit2026/" target="_blank">SQA Summit 2026</a></li>
     <li><a href="#bootcamp">Bootcamp</a></li>
+    <li><button type="button" class="nav-search" onclick="openSearch()" aria-label="Search courses"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button></li>
     <!-- <li><a href="hub.html">Kiwami Tech Hub</a></li> -->
   </ul>
   <div class="nav-right">
@@ -706,8 +864,8 @@ a.sm-item:hover u{color:#fff}
   <a href="#courses" onclick="closeMenu()">Courses</a>
   <a href="#why" onclick="closeMenu()">Why Us</a>
   <a href="#testimonials" onclick="closeMenu()">Alumni</a>
-  <a href="https://kiwamitech.com/sqasummit2026/" target="_blank">SQA Summit 2026</a>
   <a href="#bootcamp" onclick="closeMenu()">Bootcamp</a>
+  <a href="javascript:void(0)" onclick="closeMenu();openSearch()">Search courses</a>
   <a href="hub.html">Kiwami Tech Hub</a>
   <div class="mobile-menu-btns">
     <a href="https://learning.kiwamitech.com/" class="btn-ghost" target="_blank">Login to LMS</a>
@@ -734,7 +892,7 @@ a.sm-item:hover u{color:#fff}
           <div class="trust-face" style="background:linear-gradient(135deg,var(--accent),var(--yellow));">FO</div>
           <div class="trust-face" style="background:linear-gradient(135deg,var(--sky),var(--green));">+</div>
         </div>
-        <div class="trust-txt"><strong>50+ graduates</strong><br>Trained across East Africa &amp; beyond</div>
+        <div class="trust-txt"><strong>120+ graduates</strong><br>Trained across East Africa &amp; beyond</div>
       </div>
     </div>
 
@@ -766,7 +924,7 @@ a.sm-item:hover u{color:#fff}
   <div class="attachment-inner">
     <div class="attachment-left">
       <p class="attachment-tag">Special Offer</p>
-      <h2 class="attachment-title">Student Bootcamp</h2>
+      <h2 class="attachment-title">Student Discount</h2>
       <p class="attachment-sub">Are you a university or college student looking to break into Software Testing?</p>
       <p class="attachment-price">Grab our discounted <strong>Introduction to Software Testing Course</strong> as a student.</p>
       <a href="course.html?id=intro-testing" class="attachment-btn">Apply Now</a>
@@ -800,6 +958,7 @@ a.sm-item:hover u{color:#fff}
       <button class="tnav" onclick="sw('istqb',this)">ISTQB Prep <span class="ct" id="ct-istqb">0</span></button>
       <button class="tnav" onclick="sw('bootcamps',this)">Bootcamps <span class="ct" id="ct-bootcamps">0</span></button>
       <button class="tnav" onclick="sw('specialist',this)">Specialist <span class="ct" id="ct-specialist">0</span></button>
+      <button class="tnav" onclick="sw('ai',this)">AI <span class="ct" id="ct-ai">0</span></button>
     </div>
     <div class="course-listing" id="courseListing"></div>
   </div>
@@ -811,7 +970,7 @@ a.sm-item:hover u{color:#fff}
     <div class="why-layout">
       <div class="why-left">
         <div class="sec-label">Why Kiwami School</div>
-        <div class="big-text">Training that<br>actually gets<br>you <i>hired.</i></div>
+        <div class="big-text">Training that <br>actually gets <br>you <i>hired.</i></div>
         <p>We don't just teach theory. Every course is built and delivered by working QA engineers, the same people who test production systems at companies across Kenya and East Africa today.</p>
         <div class="why-points">
           <div class="wp"><div class="wp-icon">🎯</div><div><div class="wp-title">Curriculum built from job descriptions</div><div class="wp-body">Every tool and technique we teach is something employers are actively asking for in QA job ads right now.</div></div></div>
@@ -906,12 +1065,26 @@ a.sm-item:hover u{color:#fff}
 
 <a href="https://wa.me/254110436849" class="wa-float" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.116 1.523 5.847L.057 23.882a.5.5 0 0 0 .606.663l6.266-1.643A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.808 9.808 0 0 1-5.032-1.389l-.36-.214-3.733.979.995-3.636-.234-.374A9.808 9.808 0 0 1 2.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
-  <span>WhatsApp</span>
+  <span>Chat on WhatsApp</span>
 </a>
 
 <button class="cf-reopen" onclick="cfReopenManual()" aria-label="Need help choosing a course?">
   🤔 <span class="cfr-full">Need help?</span><span class="cfr-text">Need help?</span>
 </button>
+
+<!-- Course search modal -->
+<div class="srch" id="srch" role="dialog" aria-modal="true" aria-label="Search courses">
+  <div class="srch-back" onclick="closeSearch()"></div>
+  <div class="srch-panel">
+    <button type="button" class="srch-close" onclick="closeSearch()" aria-label="Close search">&times;</button>
+    <div class="srch-box"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input class="srch-input" id="srchInput" type="search" placeholder="Search courses, tools or topics..." autocomplete="off" spellcheck="false" aria-label="Search courses">
+      <button type="button" class="srch-clear" id="srchClear" aria-label="Clear search" title="Clear">&times;</button>
+      <span class="srch-kbd">Esc</span>
+    </div>
+    <div class="srch-body" id="srchBody"></div>
+  </div>
+</div>
 
 <script src="courses-data.js"></script>
 <script>
@@ -932,9 +1105,30 @@ document.addEventListener('click', e => {
   if (mobileMenu.classList.contains('open') && !mobileMenu.contains(e.target) && !hamburger.contains(e.target)) closeMenu();
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+/* === Anchor offset fix: measure the sticky header stack so it works on desktop + mobile === */
+(function(){
+  const root=document.documentElement;
+  const q=sel=>document.querySelector(sel);
+  function measure(){
+    const m=q('.student-marquee'),t=q('.topbar'),n=q('nav');
+    const mh=m?m.offsetHeight:0, th=t?t.offsetHeight:0, nh=n?n.offsetHeight:0;
+    root.style.setProperty('--marquee-h',mh+'px');
+    root.style.setProperty('--topbar-h',th+'px');
+    root.style.setProperty('--hdr-h',(mh+th+nh)+'px');
+  }
+  measure();
+  window.addEventListener('resize',measure);
+  window.addEventListener('load',()=>{
+    measure();
+    // content (course cards, images) loads after first paint and shifts sections; re-align if arriving via #hash
+    if(location.hash){const el=document.getElementById(location.hash.slice(1));if(el)setTimeout(()=>el.scrollIntoView(),150);}
+  });
+  if(window.ResizeObserver){const ro=new ResizeObserver(measure);['.student-marquee','.topbar','nav'].forEach(s=>{const e=q(s);if(e)ro.observe(e);});}
+})();
+
 
 // ── COURSE RENDER ──────────────────────────────────────────
-const CATS = ['beginner','intermediate','automation','performance','security','istqb','bootcamps','specialist'];
+const CATS = ['beginner','intermediate','automation','performance','security','istqb','bootcamps','specialist','ai'];
 
 function getCourses(f){
   const all = Object.values(COURSES);
@@ -943,7 +1137,9 @@ function getCourses(f){
 
 function cardHTML(c){
   const tags = (c.tags||[]).map(t=>`<span class="tag ${t.cls}">${t.label}</span>`).join('');
-  const toolPill = c.tool ? `<span class="pill">${c.tool}</span>` : '';
+  const toolPill = c.tool ? (/istqb/i.test(c.tool)
+  ? `<span class="pill pill-istqb">${c.tool}</span>`
+  : `<span class="pill">${c.tool}</span>`) : '';
 
   const top = c.thumb
   ? `<div class="card-thumb"><img src="${c.thumb}" alt="" loading="lazy" decoding="async" width="640" height="357"></div>`
@@ -1142,6 +1338,61 @@ document.getElementById('scrollTop').addEventListener('click',()=>window.scrollT
 })();
 
 document.querySelectorAll('.js-cohort').forEach(el => el.textContent = nextCohort());
+</script>
+<script>
+/* === Course search === */
+(function(){
+  const modal=document.getElementById('srch'), input=document.getElementById('srchInput'), body=document.getElementById('srchBody');
+  const SUGG=[['Beginner','beginner'],['ISTQB','istqb'],['Automation','automation'],['Playwright','playwright'],['AI','ai'],['Bootcamp','bootcamp'],['Security','security'],['API testing','api']];
+  let results=[], active=0;
+  const esc=t=>String(t).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+  const money=c=>c.price?('KSH '+Number(c.price).toLocaleString('en-KE')):'';
+  function hay(c){return {
+    title:(c.title||'').toLowerCase(),
+    tool:((c.tool||'')+' '+(c.track||'')+' '+(c.categories||[]).join(' ')+' '+(c.tags||[]).map(t=>t.label).join(' ')).toLowerCase(),
+    rest:((c.tagline||'')+' '+(c.description||'')).toLowerCase()};}
+  function score(c,toks){const h=hay(c);let sc=0;
+    for(const t of toks){let s=0; if(h.title.includes(t))s=h.title.startsWith(t)?10:8; else if(h.tool.includes(t))s=5; else if(h.rest.includes(t))s=2; else return 0; sc+=s;}
+    return sc;}
+  function mark(text,toks){let out=esc(text);toks.forEach(t=>{if(t.length<2)return;out=out.replace(new RegExp('('+t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','ig'),'<mark>$1</mark>');});return out;}
+  function row(c,i,toks){
+    const thumb=c.thumb?`<img src="${c.thumb}" alt="" loading="lazy">`:esc(c.track||'');
+    const meta=[c.track,c.duration,c.tool].filter(Boolean).join(' · ');
+    return `<a class="srch-res${i===active?' on':''}" href="course.html?id=${c.id}" data-i="${i}">
+      <div class="srch-thumb">${thumb}</div>
+      <div class="srch-info"><div class="srch-title">${mark(c.title,toks)}</div><div class="srch-meta">${esc(meta)}</div></div>
+      <div class="srch-price">${money(c)}</div></a>`;}
+  function render(){
+    const q=input.value.trim().toLowerCase(), toks=q.split(/\s+/).filter(Boolean);
+    if(!toks.length){
+      results=Object.values(COURSES);
+      body.innerHTML='<div class="srch-label">Popular searches</div><div class="srch-chips">'+SUGG.map(s=>`<button type="button" class="srch-chip" data-q="${s[1]}">${s[0]}</button>`).join('')+'</div>'
+        +'<div class="srch-label" style="margin-top:20px">All courses ('+results.length+')</div>'+results.map((c,i)=>row(c,i,[])).join('');
+      active=-1; return;}
+    results=Object.values(COURSES).map(c=>[c,score(c,toks)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+    if(!results.length){
+      body.innerHTML='<div class="srch-empty">No courses match &ldquo;'+esc(input.value.trim())+'&rdquo;.<br>Try a tool (Selenium, Playwright), a topic (ISTQB, API) or <a href="javascript:void(0)" onclick="closeSearch();cfReopenManual()">let us help you choose</a>.</div>'; active=-1; return;}
+    if(active<0||active>=results.length)active=0;
+    body.innerHTML='<div class="srch-label">'+results.length+' course'+(results.length>1?'s':'')+' found</div>'+results.map((c,i)=>row(c,i,toks)).join('');}
+  function setActive(n){ if(!results.length)return; active=(n+results.length)%results.length;
+    body.querySelectorAll('.srch-res').forEach((e,i)=>e.classList.toggle('on',i===active));
+    const el=body.querySelector('.srch-res.on'); if(el)el.scrollIntoView({block:'nearest'});}
+  window.openSearch=function(){ modal.classList.add('open'); document.body.classList.add('srch-lock'); input.value=''; active=-1; box.classList.remove('has-text'); render(); setTimeout(()=>input.focus(),30); };
+  window.closeSearch=function(){ modal.classList.remove('open'); document.body.classList.remove('srch-lock'); };
+  const clr=document.getElementById('srchClear'), box=input.closest('.srch-box');
+  const sync=()=>box.classList.toggle('has-text',input.value.length>0);
+  clr.addEventListener('click',()=>{input.value='';active=-1;sync();render();input.focus();});
+  input.addEventListener('input',()=>{active=0;sync();render();});
+  body.addEventListener('click',e=>{const b=e.target.closest('.srch-chip'); if(b){input.value=b.dataset.q;active=0;render();input.focus();}});
+  document.addEventListener('keydown',e=>{
+    const open=modal.classList.contains('open');
+    if(!open){ if((e.key==='/'&&!/input|textarea|select/i.test((document.activeElement||{}).tagName||''))||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')){e.preventDefault();openSearch();} return;}
+    if(e.key==='Escape'){closeSearch();}
+    else if(e.key==='ArrowDown'){e.preventDefault();setActive(active+1);}
+    else if(e.key==='ArrowUp'){e.preventDefault();setActive(active-1);}
+    else if(e.key==='Enter'&&results[active]){location.href='course.html?id='+results[active].id;}
+  });
+})();
 </script>
 <script src="no-emoji.js"></script>
 </body>
